@@ -4,6 +4,7 @@
 
 Inclua a seguinte configuração no seu projeto Maven. Se deseja usar versões RELEASE não é necessário incluir o elemento <repositories>:
 
+```xml
 	<project>
 	    ...
 	    <dependencies>
@@ -15,6 +16,7 @@ Inclua a seguinte configuração no seu projeto Maven. Se deseja usar versões R
 	    </dependencies>
 	    ...
 	</project>
+``` 
 
 **Nota:** se não conhece o Maven leia Maven Getting Started Guide, principalmente os itens How do I setup Maven?, How do I make my first Maven project?, How do I compile my application sources? e How do I use external dependencies?.
 
@@ -25,20 +27,26 @@ Este exemplo processa um texto do usuário usando o pipe padrão do CoGrOO.
 
 Primeiro criamos o pipe usando as configurações de idioma:
 
+```java    
     ComponentFactory factory = ComponentFactory.create(new Locale("pt", "BR"));
     Analyzer cogroo = factory.createPipe();
+```
 
 Crie um objeto do tipo Document e inclua o texto que será processado:
 
+```java 
     Document document = new DocumentImpl();
     document.setText(documentText);
-
+```
 O documento será anotado com o comando:
 
+```java
     cogroo.analyze(document);
+```
 
 Usando os getters do documento é possível obter as anotações:
 
+```java
 	for (Sentence sentence : document.getSentences()) { // lista de sentenças
 	  sentence.getStart(); sentence.getEnd(); // caracteres onde a sentença começa e termina
 	  sentence.getText(); // texto da sentença
@@ -67,6 +75,7 @@ Usando os getters do documento é possível obter as anotações:
 	  }
 
 	}
+```
 
 **Nota:** etiquetas seguem as definições do Floresta Sintáctica . Tome como referência o item "2.3. Word classes (terminals)" para classe morfológica, e "3. Morphological information" para features.
 
@@ -74,12 +83,14 @@ Usando os getters do documento é possível obter as anotações:
 
 O arquivo anexado é um projeto exemplo que usa a API. Após descompactar, faça um build e execute com os comandos:
 
+```bash
     mvn install
     mvn exec:java -Dexec.mainClass="org.cogroo.examples.Example" 
+```
 
+***src/main/java/org/cogroo/examples/Example.java***
 
-src/main/java/org/cogroo/examples/Example.java
-
+```java
 	package org.cogroo.examples;
 	
 	import java.util.Arrays;
@@ -209,9 +220,11 @@ src/main/java/org/cogroo/examples/Example.java
 	    }
 	  }
 	}
+```
 
-src/main/resources/models_pt_BR.xml (do projeto cogroo-base)
+***src/main/resources/models_pt_BR.xml*** (do projeto cogroo-base)
 
+```xml
 	<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 	<languageConfiguration xmlns:jxb="http://java.sun.com/xml/ns/jaxb" 
 	    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
@@ -240,6 +253,7 @@ src/main/resources/models_pt_BR.xml (do projeto cogroo-base)
 	        <analyzer>shallowParser</analyzer>
 	    </pipe>
 	</languageConfiguration> 
+```
 
 ### Personalizando
 
@@ -250,7 +264,7 @@ Você pode criar um novo models.xml e alterar os elementos model, trocando um mo
 
 Neste exemplo o pipe não tem o featurizer, e trocamos o modelo do posTagger:
 
-
+```xml
 	<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 	<languageConfiguration xmlns:jxb="http://java.sun.com/xml/ns/jaxb" 
 	    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
@@ -272,27 +286,34 @@ Neste exemplo o pipe não tem o featurizer, e trocamos o modelo do posTagger:
 	        <analyzer>lemmatizer</analyzer>
 	    </pipe>
 	</languageConfiguration>
+```
 
 Crie um InputStream com o XML e use para criar um ComponentFactory:
 
+```java
     InputStream in = new FileInputStream("models.xml");
     ComponentFactory factory = ComponentFactory.create(in);
     in.close();
     Analyzer cogroo = factory.createPipe();
+```
 
 O projeto exemplo inclui uma classe que usa um custom pipe:
 
-src/main/java/org/cogroo/examples/ExampleCustomPipe.java
-src/main/resources/models_customPipe.xml
+***src/main/java/org/cogroo/examples/ExampleCustomPipe.java***
+
+***src/main/resources/models_customPipe.xml***
 
 Para executar:
 
+```bash
     mvn exec:java -Dexec.mainClass="org.cogroo.examples.ExampleCustomPipe" 
+```
 
 ## Corretor Gramatical
 
 Para usar a API do corretor gramatical você precisa da seguinte configuração no seu projeto Maven. O elemento <repositories> é necessário apenas se estiver usando uma versão SNAPSHOT.
 
+```xml
 	<project>
 	    ...
 	    <dependencies>
@@ -304,17 +325,21 @@ Para usar a API do corretor gramatical você precisa da seguinte configuração 
 	    </dependencies>
 	    ...
 	</project>
+```
 
 Para inicializar o corretor gramatical crie um Pipe padrão para o idioma e insira nesse pipe um objeto GrammarCheckerAnalyzer:
 
+```java
     // inicializamos os analisadores
     ComponentFactory factory = ComponentFactory.create(new Locale("pt", "BR"));
     
     // criamos o GrammarChecker 
     GrammarChecker gc = new GrammarChecker(pipe);
+```
 
 Para verificar um documento:
 
+```java
     // crie um CheckDocument com o texto:
     CheckDocument document = new CheckDocument("Fomos levados à crer. As bonecas são bonita.");
     // passe o doc pelo pipe
@@ -322,3 +347,4 @@ Para verificar um documento:
 
     // obtenha os resultados em document.getMistakes(), ou simplesmente imprima o documento
     System.out.println(document);
+```
