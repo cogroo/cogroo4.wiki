@@ -2,7 +2,7 @@
 
 ## Configurando o pom.xml
 
-Inclua a seguinte configuração no seu projeto Maven. Se deseja usar versões RELEASE não é necessário incluir o elemento <repositories>:
+Inclua a seguinte configuração no seu projeto Maven:
 
 ```xml
 	<project>
